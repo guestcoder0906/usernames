@@ -329,11 +329,16 @@ const SLANG_LIST = [
 ];
 
 // ============================================================================
-// EFFICIENT BAD WORDS LIST (Merged Old + New Blacklist)
+// EFFICIENT BAD WORDS & BLACKLISTED NUMBERS LIST
 // ============================================================================
 
+// Any username containing these exact digit sequences (e.g. "764", "user764", "76499", "7_6_4") is blocked
+const BLACKLISTED_NUMBERS = [
+  "764"
+];
+
 const SUBSTRING_BAD_WORDS = [
-  "2 girls 1 cup", "2g1c", "4r5e", "nig", "gypsy", "gypsyism", "banging", "764", "50 yard cunt punt", "seduce", "5h1t", "5hit", "a2m", "acrotomophilia",
+  "2 girls 1 cup", "2g1c", "4r5e", "gypsy", "gypsyism", "banging", "50 yard cunt punt", "seduce", "5h1t", "5hit", "a2m", "acrotomophilia",
   "alabama hot pocket", "alaskan pipeline", "anilingus", "abortion", "apeshit", "arsehole", "assbang", "assfuck",
   "asshat", "asshole", "assmaster", "assmucus", "assmunch", "asswipe", "ostracism", "auto erotic", "autoerotic",
   "azazel", "babeland", "baby batter", "baby juice", "ball gag", "ball gravy", "ball kicking",
@@ -341,41 +346,41 @@ const SUBSTRING_BAD_WORDS = [
   "barenaked", "bastard", "bastardo", "bastinado", "bbw", "bdsm", "beaner", "beardedclam", "beastial",
   "beastiality", "beaver cleaver", "beaver lips", "bellend", "bestiality", "big black", "big breasts",
   "big knockers", "big tits", "bimbos", "birdlock", "bitch", "blow me", "blow mud", "blowjob",
-  "blow your load", "blue waffle", "blumpkin", "bodily", "boiolas", "bollocks", "bondage", "boob", "boobs", "boobies",
+  "blow your load", "blue waffle", "blumpkin", "bodily", "boiolas", "bollocks", "bondage", "boobies",
   "bootie", "booty call", "brown showers", "brunette action", "buceta", "bukkake", "bulldyke",
   "bullet vibe", "bullshit", "bung hole", "bunghole", "bunny fucker", "bust a load", "busty",
   "butt fuck", "buttcheeks", "butthole", "buttmuch", "caca", "cahone", "camel toe", "cameltoe",
-  "camgirl", "camslut", "camwhore", "carpet muncher", "carpetmuncher", "cawk", "cervix", "chinc",
-  "chink", "chocolate rosebuds", "circlejerk", "cleveland steamer", "clit", "clitoris", "clover clamps",
+  "camgirl", "camslut", "camwhore", "carpet muncher", "carpetmuncher", "cawk", "cervix",
+  "chocolate rosebuds", "circlejerk", "cleveland steamer", "clit", "clitoris", "clover clamps",
   "clusterfuck", "cnut", "cocain", "cocaine", "cock", "coital", "cokmuncher", "commie", "condom",
-  "coon", "cop some wood", "coprolagnia", "coprophilia", "cornhole", "corp whore", "crackwhore",
+  "cop some wood", "coprolagnia", "coprophilia", "cornhole", "corp whore", "crackwhore",
   "creampie", "cum chugger", "cum dumpster", "cum freak", "cum guzzler", "cumdump", "cummer",
   "cumming", "cumshot", "cumslut", "cumstain", "cunilingus", "cunnilingus", "cunny", "cunt",
   "cyalis", "cyberfuc", "darkie", "date rape", "daterape", "dawgie-style", "deep throat", "deepthroat",
   "dendrophilia", "dick", "dildo", "diligaf", "dillweed", "dingleberry", "dipship", "dirsa",
   "dirty pillows", "dirty sanchez", "dlck", "dog-fucker", "doggie style", "doggiestyle", "doggin",
-  "doggy style", "doggystyle", "dolcett", "domination", "dominatrix", "dommes", "dong", "donkey punch",
+  "doggy style", "doggystyle", "dolcett", "domination", "dominatrix", "dommes", "donkey punch",
   "donkeyribber", "doosh", "double dong", "double penetration", "douche", "dp action", "dry hump",
   "duche", "dumass", "dumbass", "dvda", "dyke", "eat a dick", "eat hair pie", "eat my ass", "ecchi",
   "ejaculate", "ejaculation", "ejakulate", "enlargement", "erection", "erotic", "erotism", "escort",
   "essohbee", "eunuch", "extacy", "extasy", "faggot", "fannybandit", "fannyflaps", "fartknocker",
   "fcuk", "fecal", "fecker", "felch", "fellatio", "feltch", "female squirting", "femdom", "figging",
   "fingerbang", "fingering", "fisting", "fisty", "flog the log", "floozy", "foad", "fondle",
-  "foot fetish", "footjob", "foreskin", "freaky", "freex", "frigg", "frotting", "fubar", "fuck", "anal",
+  "foot fetish", "footjob", "foreskin", "freaky", "freex", "frigg", "frotting", "fubar", "fuck",
   "fudge packer", "fudgepacker", "futanari", "fux0r", "gang bang", "gangbang", "ganja", "gassy ass",
   "gay sex", "gaylord", "genitals", "genital", "giant cock", "gigolo", "girl on top", "girls gone wild", "glans",
   "goatcx", "goatse", "god damn", "gokkun", "golden shower", "gonad", "goodpoop", "goo girl",
   "gook", "goregasm", "gringo", "grope", "group sex", "g-spot", "gtfo", "guido", "guro", "ham flap",
-  "hand job", "handjob", "hard core", "hard on", "hardcore", "hebe", "heeb", "hentai", "heroin",
-  "herpes", "heshe", "hitler", "hoar", "hobag", "homoerotic", "honkey", "hooch", "hookah", "hooker",
-  "hootch", "hooter", "hore", "horniest", "hot carl", "hot chick", "how to kill", "how to murder",
+  "hand job", "handjob", "hard core", "hard on", "hardcore", "hentai", "heroin",
+  "herpes", "heshe", "hitler", "hobag", "homoerotic", "honkey", "hooch", "hookah", "hooker",
+  "hootch", "hooter", "horniest", "hot carl", "hot chick", "how to kill", "how to murder",
   "huge fat", "humping", "hussy", "hymen", "inbred", "incest", "injun", "intercourse", "jack off",
-  "jackass", "jackhole", "jackoff", "jail bait", "jailbait", "jap", "jelly donut", "jerk off",
+  "jackass", "jackhole", "jackoff", "jail bait", "jailbait", "jelly donut", "jerk off",
   "jerk0ff", "jerkoff", "jigaboo", "jiggaboo", "jiggerboo", "jism", "jiz", "jizz", "juggs", "junkie",
-  "kike", "kinbaku", "kinkster", "kinky", "kkk", "klan", "knobbing", "kondum", "kooch", "kootch",
-  "kraut", "kum", "kunilingus", "kwif", "kyke", "labia", "leather restraint", "lech", "lemon party",
-  "leper", "lesbian", "lesbo", "lez", "lmfao", "loin", "lolita", "lovemaking", "mafugly",
-  "make me come", "male squirting", "masochist", "massa", "masturbate", "masturbation", "maxi",
+  "kinbaku", "kinkster", "kinky", "kkk", "klan", "knobbing", "kondum", "kooch", "kootch",
+  "kum", "kunilingus", "kwif", "kyke", "labia", "leather restraint", "lech", "lemon party",
+  "leper", "lesbian", "lesbo", "lez", "lmfao", "lolita", "lovemaking", "mafugly",
+  "make me come", "male squirting", "masochist", "massa", "masturbate", "masturbation",
   "menage a trois", "menses", "menstruate", "meth", "milf", "missionary position", "mofo", "molest",
   "moolie", "moron", "motherfucker", "mound of venus", "mr hands", "muff diver", "muff puff",
   "muffdiver", "muffdiving", "murder", "mutha", "nambla", "napalm", "nappy", "nawashi", "nazi",
@@ -383,55 +388,65 @@ const SUBSTRING_BAD_WORDS = [
   "nimrod", "ninny", "nipple", "nob jokey", "nobhead", "nobjocky", "nooky", "nsfw", "nude", "nudity",
   "numbnuts", "nut butter", "nutsack", "nympho", "nymphomania", "octopussy", "omorashi", "one cup two girls",
   "one guy one jar", "opiate", "opium", "orgasim", "orgasm", "orgy", "ovary", "ovum", "paedophile",
-  "paki", "panties", "panty", "pastie", "pasty", "pcp", "pecker", "pedobear", "pedophile", "pedophilia",
+  "panties", "panty", "pastie", "pasty", "pcp", "pecker", "pedobear", "pedophile", "pedophilia",
   "pegging", "penial", "penile", "penis", "perversion", "peyote", "phalli", "phallic", "phone sex",
   "phonesex", "phuck", "phuk", "phuq", "piece of shit", "pigfucker", "pillowbiter", "pimpis", "pinko",
   "piss pig", "pissflaps", "pissing", "pisspig", "playboy", "pleasure chest", "polack", "pole smoker",
   "pollock", "ponyplay", "poof", "poon", "poontang", "poop chute", "poopchute", "porn", "porno",
-  "prig", "prince albert piercing", "prostitute", "prude", "pthc", "pubes", "pubic", "pubis", "punkass",
+  "prince albert piercing", "prostitute", "pthc", "pubes", "pubic", "pubis", "punkass",
   "punky", "punany", "pussy", "puto", "queaf", "queef", "quicky", "quim", "racy", "raghead",
   "raging boner", "rectal", "rectum", "rectus", "reefer", "reetard", "reich", "retard", "reverse cowgirl",
   "revue", "rimjaw", "rimjob", "rimming", "ritard", "rosy palm", "rtard", "rumprammer", "ruski",
-  "rusty trombone", "sadism", "sadist", "sandbar", "santorum", "sausage queen", "scag", "scantily",
+  "rusty trombone", "sadism", "sadist", "sandbar", "santorum", "sausage queen", "scantily",
   "schizo", "schlong", "scissoring", "scroat", "scrog", "scrotum", "scrud", "seaman", "semen",
-  "seks", "segs", "sexual", "shag", "shamedame", "shaved beaver", "shemale", "shibari", "shit",
-  "shiz", "shota", "shrimping", "sissy", "skag", "skeet", "slanteye", "slave", "sleaze", "slope",
+  "seks", "segs", "sexual", "shamedame", "shaved beaver", "shemale", "shibari", "shit",
+  "shiz", "shota", "shrimping", "sissy", "slanteye", "slave", "sleaze", "slope",
   "slut", "smegma", "smut", "snuff", "snowballing", "sodom", "sodomize", "sodomy", "son-of-a-bitch",
-  "souse", "spac", "sperm", "spic", "spik", "splooge", "spooge", "spread legs", "spunk", "steamy",
+  "sperm", "splooge", "spooge", "spread legs", "steamy",
   "stfu", "stiffy", "stoned", "strap on", "strapon", "strappado", "strip club", "style doggy",
-  "suck", "suicide girls", "sultry women", "sumofabiatch", "swastika", "swinger", "tainted love",
-  "tampon", "tawdry", "tea bagging", "teabagging", "teat", "teets", "teez", "terd", "teste",
-  "testical", "testicle", "testis", "threesome", "throating", "thrust", "thug", "tied up", "tight white",
-  "tinkle", "titfuck", "titties", "titty", "toke", "tongue in a", "toots", "topless", "tosser",
+  "suicide girls", "sultry women", "sumofabiatch", "swastika", "swinger", "tainted love",
+  "tampon", "tawdry", "tea bagging", "teabagging", "teste",
+  "testical", "testicle", "testis", "threesome", "throating", "thrust", "tied up", "tight white",
+  "tinkle", "titfuck", "tongue in a", "topless", "tosser",
   "towelhead", "tranny", "transsexual", "trashy", "tribadism", "tub girl", "tubgirl", "tushy",
   "twat", "twink", "twunt", "ugly", "undies", "undressing", "unwed", "upskirt", "urethra", "urinal",
   "urine", "urophilia", "uterus", "uzi", "vagina", "valium", "venus mound", "viagra", "vibrator",
   "violet wand", "virgin", "vixen", "vodka", "vomit", "vorarephilia", "voyeur", "vulgar", "vulva",
-  "wad", "wang", "wank", "wazoo", "wedgie", "weewee", "weiner", "weirdo", "wench", "wet dream",
-  "wetback", "white power", "whitey", "whiz", "whore", "wigger", "willies", "willy", "womb", "woody",
-  "wop", "wrapping men", "wrinkled starfish", "x-rated", "xxx", "yaoi", "yeasty", "yellow showers",
+  "wank", "wazoo", "wedgie", "weewee", "weiner", "weirdo", "wench", "wet dream",
+  "wetback", "white power", "whitey", "whore", "wigger", "willies", "womb",
+  "wrapping men", "wrinkled starfish", "x-rated", "xxx", "yaoi", "yeasty", "yellow showers",
   "yiffy", "yobbo", "zoophile", "zoophilia", "giving head", "givinghead", "getting head", "give head",
   "suck head", "suck dick", "suck my", "eat my", "eat out", "swallow cum", "swallow load",
   "goon", "gooning", "gooners", "child predator", "biatch", "buttplug", "fellate", "felching",
   "knobend", "arrse", "beeyotch", "bosom", "choade", "climax",
-  "diddle", "dimwit", "doofus", "dopey", "douche", "fack", "fcuk", "felcher", "frigga",
-  "fvck", "fxck", "godamn", "herp", "hiv", "hoare", "kawk", "kwif", "lezbian", "lezbo",
-  "lezzie", "lezzy", "mams", "muther", "nazism", "nigri", "nigrifies", "orgasims",
+  "diddle", "dimwit", "doofus", "dopey", "fack", "felcher", "frigga",
+  "fvck", "fxck", "godamn", "hoare", "kawk", "lezbian",
+  "lezzie", "lezzy", "muther", "nazism", "nigri", "nigrifies", "orgasims",
   "orgasmic", "orgies", "pedo", "pedophiliac", "pisser", "pusse", "pussi",
-  "queero", "rtard", "raper", "raunch", "retarded", "scrot", "scrote", "shagger", "shite",
-  "shited", "shitey", "shitt", "smutty", "soused", "spick", "spiks", "tittie",
+  "queero", "raunch", "retarded", "shagger", "shite",
+  "shited", "shitey", "shitt", "smutty", "spick", "spiks",
   "twats", "twatty", "twunter", "wanker", "wanky", "weenie", "whoar"
 ];
 
 const BOUNDARY_BAD_WORDS = [
-  "ass", "anal", "rape", "cum", "weed", "pot", "fap", "dih", "kys", "stroke", "snatch", "knob", "muff", "tit", "tits",
-  "chode", "dong", "hump", "lube", "pimp", "scat", "shaft", "shag", "skank", "strip", "tart",
-  "tramp", "sex", "boner", "perv", "fag", "fk", "fuk", "bum", "crap", "damn", "hell", "homo",
-  "jerk", "lmao", "omg", "piss", "poop", "prick", "pube", "queer", "turd", "sensual", "rect", "recting", "oral", "head",
+  // Core profanity & slurs that collide as substrings in normal words
+  "ass", "anal", "rape", "raper", "cum", "weed", "herp", "hiv", "pot", "fap", "dih", "kys",
+  "stroke", "snatch", "knob", "muff", "tit", "tits", "titt", "tittie", "titties", "titty",
+  "boob", "boobs", "chode", "dong", "hump", "lube", "pimp", "scat", "shaft", "shag",
+  "skank", "strip", "tart", "tramp", "sex", "boner", "perv", "fag", "fk", "fuk",
+  "bum", "crap", "damn", "hell", "homo", "jerk", "lmao", "omg", "piss", "poop",
+  "prick", "pube", "queer", "turd", "sensual", "rect", "recting", "oral", "head",
 
-  // --- Relocated potential false-positive roots & generic terms ---
-  "gai", "gae", "pron", "cipa", "dago", "titi", "pms", "bra", "crack", "fat", "lust", "pee", "rum",
-  "screw", "scum", "vag", "puss", "titt", "babe", "drunk", "dummy", "kill", "naked", "organ", "pawn", "potty", "stupid"
+  // Ethnic/religious slurs & short roots prone to false positives inside longer words
+  "nig", "hebe", "heeb", "chinc", "chink", "coon", "jap", "kike", "kraut", "paki",
+  "spic", "spik", "wop", "gai", "gae", "pron", "cipa", "dago", "titi",
+
+  // Slang, anatomy & generic terms moved from substring to prevent false positives
+  "pms", "bra", "crack", "fat", "lust", "pee", "rum", "screw", "scum", "vag", "puss",
+  "babe", "drunk", "dummy", "kill", "naked", "organ", "pawn", "potty", "stupid",
+  "hoar", "hore", "loin", "maxi", "prig", "prude", "scag", "skag", "skeet", "souse",
+  "soused", "spac", "spunk", "suck", "teat", "teets", "teez", "terd", "thug", "toke",
+  "toots", "wad", "wang", "whiz", "willy", "mams", "scrot", "scrote"
 ];
 
 // Exceptions that are clean despite matching boundary rules
@@ -586,6 +601,17 @@ const ObscenityEngine = (function () {
     return false;
   }
 
+  function hasBlacklistedNumber(origStr) {
+    // Strip underscores/spaces/hyphens so "7_6_4" and "76499" both collapse to contain "764"
+    const compact = origStr.replace(/[\s_\-\.\*]/g, "");
+    for (let n = 0; n < BLACKLISTED_NUMBERS.length; n++) {
+      if (compact.indexOf(BLACKLISTED_NUMBERS[n]) !== -1) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   function scan(input) {
     if (!input) return false;
 
@@ -594,6 +620,9 @@ const ObscenityEngine = (function () {
     const orig = data.original;
 
     if (checkExceptions(orig)) return false;
+
+    // 0. Check Blacklisted Numbers before digits are converted by DELEET_MAP
+    if (hasBlacklistedNumber(orig)) return true;
 
     // 1. Check Substring Words
     for (let s = 0; s < REGEX_SUBSTRING.length; s++) {
