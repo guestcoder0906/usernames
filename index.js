@@ -167,7 +167,7 @@ const SLANG_LIST = [
   "good", "vibes", "goofy_ahh", "granola", "granola_girl",
   "gravity", "gremlin_mode", "green_flag", "green_fn", "griefing", "griffith", "grim_walls",
   "grimace_shake", "grind", "grindset", "groovy", "gtg", "guap", "gucci", "gun_devil", "gus_fring",
-  "guts", "gyat", "gyatt", "hackerman", "hacked", "haki", "half_baked", "halftime", "hammered",
+  "guts", "hackerman", "hacked", "haki", "half_baked", "halftime", "hammered",
   "hand_check", "hard_launch", "hard_pass", "hardlock", "hardstuck", "harbor", "hasbulla",
   "hate_watching", "hater_energy", "haunting", "hawk_tuah", "hax", "haxxor", "headcanon",
   "headless", "heart_eyes", "heat", "heated", "heavy_metal", "heem", "heisenberg", "heist",
@@ -446,7 +446,7 @@ const BOUNDARY_BAD_WORDS = [
   "babe", "drunk", "dummy", "kill", "naked", "organ", "pawn", "potty", "stupid",
   "hoar", "hore", "loin", "maxi", "prig", "prude", "scag", "skag", "skeet", "souse",
   "soused", "spac", "spunk", "suck", "teat", "teets", "teez", "terd", "thug", "toke",
-  "toots", "wad", "wang", "whiz", "willy", "mams", "scrot", "scrote"
+  "toots", "wad", "wang", "whiz", "willy", "mams", "scrot", "scrote", "gyat", "gyatt"
 ];
 
 // Exceptions that are clean despite matching boundary rules
